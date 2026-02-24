@@ -3,13 +3,14 @@
    ============================================ */
 
 const state = {
-  step: 1,
+  step:   1,
   base:   null,
   color:  null,
   plant:  null,
   height: null,
 };
 
+// ── Label Maps ──────────────────────────────
 const labels = {
   base: {
     'ceramic-round':   'Ceramic Round',
@@ -27,7 +28,7 @@ const labels = {
     'pink-gems':        'Pink Gems',
     'yellow-pebbles':   'Sunny Pebbles',
     'terracotta-chips': 'Terracotta Chips',
-    'rainbow-mix':      'Rainbow Mix ✨',
+    'rainbow-mix':      'Rainbow Mix',
   },
   plant: {
     'monstera':    'Monstera',
@@ -44,47 +45,50 @@ const labels = {
   },
 };
 
-const plantEmojis = {
-  'monstera':    '🌿',
-  'snake-plant': '🌵',
-  'fiddle-leaf': '🍃',
-  'succulent':   '🌸',
-  'bamboo':      '🎋',
-  'pothos':      '🍀',
-};
-
+// ── Pricing ─────────────────────────────────
 const prices = {
-  base: { 'ceramic-round': 12, 'woven-basket': 18, 'terracotta': 10, 'geometric-metal': 22, 'macrame': 25, 'glass-vase': 15 },
-  color: { 'white-stones': 4, 'black-pebbles': 4, 'green-moss': 6, 'warm-sand': 3, 'pink-gems': 8, 'yellow-pebbles': 5, 'terracotta-chips': 4, 'rainbow-mix': 9 },
-  plant: { 'monstera': 20, 'snake-plant': 18, 'fiddle-leaf': 22, 'succulent': 12, 'bamboo': 15, 'pothos': 16 },
+  base:   { 'ceramic-round': 12, 'woven-basket': 18, 'terracotta': 10, 'geometric-metal': 22, 'macrame': 25, 'glass-vase': 15 },
+  color:  { 'white-stones': 4, 'black-pebbles': 4, 'green-moss': 6, 'warm-sand': 3, 'pink-gems': 8, 'yellow-pebbles': 5, 'terracotta-chips': 4, 'rainbow-mix': 9 },
+  plant:  { 'monstera': 20, 'snake-plant': 18, 'fiddle-leaf': 22, 'succulent': 12, 'bamboo': 15, 'pothos': 16 },
   height: { 'small': 0, 'medium': 8, 'large': 18 },
 };
 
-// ---- Selection Handlers ----
+// ── Final Assembly Images ────────────────────
+// Curated real-life plant-in-pot arrangement photos
+const assembledImages = {
+  'monstera':    'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=800&h=1067&fit=crop&auto=format&q=85',
+  'snake-plant': 'https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?w=800&h=1067&fit=crop&auto=format&q=85',
+  'fiddle-leaf': 'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=800&h=1067&fit=crop&auto=format&q=85',
+  'succulent':   'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=800&h=1067&fit=crop&auto=format&q=85',
+  'bamboo':      'https://images.unsplash.com/photo-1567861911437-538298e4232c?w=800&h=1067&fit=crop&auto=format&q=85',
+  'pothos':      'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&h=1067&fit=crop&auto=format&q=85',
+};
 
-function selectCard(el, step) {
-  const group = el.closest('.cards-grid');
-  group.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+// ── Selection Handlers ───────────────────────
+
+function selectBase(el) {
+  document.querySelectorAll('#step1 .img-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
-
-  if (step === 1) {
-    state.base = el.dataset.value;
-    document.getElementById('next1').disabled = false;
-  } else if (step === 'plant') {
-    state.plant = el.dataset.value;
-    checkStep3();
-  }
+  state.base = el.dataset.value;
+  document.getElementById('next1').disabled = false;
 }
 
-function selectColor(el) {
-  document.querySelectorAll('.color-card').forEach(c => c.classList.remove('selected'));
+function selectFill(el) {
+  document.querySelectorAll('.fill-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
   state.color = el.dataset.value;
   document.getElementById('next2').disabled = false;
 }
 
+function selectPlant(el) {
+  document.querySelectorAll('#step3 .img-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.plant = el.dataset.value;
+  checkStep3();
+}
+
 function selectHeight(el) {
-  document.querySelectorAll('.height-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.height-opt').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
   state.height = el.dataset.value;
   checkStep3();
@@ -94,12 +98,22 @@ function checkStep3() {
   document.getElementById('next3').disabled = !(state.plant && state.height);
 }
 
-// ---- Step Navigation ----
+// ── Step Navigation ──────────────────────────
 
-function goStep(n) {
-  // Hide current
-  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('step' + n).classList.add('active');
+function goStep(n, isBack) {
+  const current = document.querySelector('.step-panel.active');
+  const next    = document.getElementById('step' + n);
+
+  if (!next) return;
+
+  if (current) current.classList.remove('active');
+
+  // Remove previous animation class and force reflow so it restarts
+  next.classList.remove('back-anim');
+  void next.offsetWidth;
+
+  if (isBack) next.classList.add('back-anim');
+  next.classList.add('active');
 
   state.step = n;
   updateProgress(n);
@@ -107,75 +121,94 @@ function goStep(n) {
 }
 
 function updateProgress(n) {
-  const dots  = document.querySelectorAll('.step-dot');
-  const lines = document.querySelectorAll('.step-line');
-
-  dots.forEach((dot, i) => {
-    dot.classList.remove('active', 'done');
-    const stepNum = i + 1;
-    if (stepNum < n)  dot.classList.add('done');
-    if (stepNum === n) dot.classList.add('active');
+  document.querySelectorAll('.prog-step').forEach((step, i) => {
+    step.classList.remove('prog-active', 'prog-done');
+    const num = i + 1;
+    if (num < n)  step.classList.add('prog-done');
+    if (num === n) step.classList.add('prog-active');
   });
 
-  lines.forEach((line, i) => {
+  document.querySelectorAll('.prog-line').forEach((line, i) => {
     line.classList.toggle('done', i + 1 < n);
   });
 }
 
-// ---- Summary ----
+// ── Show Summary ─────────────────────────────
 
 function showSummary() {
-  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('stepSummary').classList.add('active');
-  document.getElementById('progressWrap').style.opacity = '0';
+  // Populate summary card
+  document.getElementById('sumBase').textContent   = labels.base[state.base]    || '—';
+  document.getElementById('sumColor').textContent  = labels.color[state.color]  || '—';
+  document.getElementById('sumPlant').textContent  = labels.plant[state.plant]  || '—';
+  document.getElementById('sumHeight').textContent = labels.height[state.height]|| '—';
+  document.getElementById('summaryPlantName').textContent = labels.plant[state.plant] || 'Your Plant';
 
-  // Populate summary
-  document.getElementById('sumBase').textContent   = labels.base[state.base]   || '—';
-  document.getElementById('sumColor').textContent  = labels.color[state.color] || '—';
-  document.getElementById('sumPlant').textContent  = labels.plant[state.plant] || '—';
-  document.getElementById('sumHeight').textContent = labels.height[state.height] || '—';
+  // Hero assembled image
+  const imgEl = document.getElementById('summaryImg');
+  const src   = assembledImages[state.plant] || '';
+  imgEl.src   = src;
+  imgEl.onerror = () => {
+    imgEl.style.display = 'none';
+  };
 
-  // Set plant emoji
-  const emoji = plantEmojis[state.plant] || '🌿';
-  document.getElementById('summaryEmoji').textContent = emoji;
-
-  // Calculate price
-  const total = (prices.base[state.base] || 0)
-              + (prices.color[state.color] || 0)
-              + (prices.plant[state.plant] || 0)
+  // Price
+  const total = (prices.base[state.base]    || 0)
+              + (prices.color[state.color]   || 0)
+              + (prices.plant[state.plant]   || 0)
               + (prices.height[state.height] || 0);
   document.getElementById('summaryPrice').textContent = '$' + total.toFixed(2);
 
-  // Fire confetti
-  setTimeout(() => fireConfetti(), 400);
+  // Hide progress bar
+  const nav = document.getElementById('progressNav');
+  nav.style.opacity        = '0';
+  nav.style.pointerEvents  = 'none';
 
+  // Transition to summary
+  const current = document.querySelector('.step-panel.active');
+  if (current) current.classList.remove('active');
+  document.getElementById('stepSummary').classList.add('active');
+
+  // Confetti after image has a moment to load
+  setTimeout(fireConfetti, 700);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ---- Confetti ----
+// ── Confetti ─────────────────────────────────
 
 function fireConfetti() {
-  const burst = document.getElementById('confettiBurst');
+  const burst  = document.getElementById('confettiBurst');
   burst.innerHTML = '';
-  const colors = ['#f9b8d4', '#ffe87c', '#7bc67e', '#e87db0', '#4fa355', '#f4c430', '#c4527a', '#a8d8f0'];
-  for (let i = 0; i < 28; i++) {
-    const piece = document.createElement('div');
+
+  const colors = [
+    '#5C7A5E', '#B8934A', '#A8C4AA', '#D4AD6A',
+    '#1A2018', '#8A9788', '#F9EDD2', '#C8DFC9',
+  ];
+
+  for (let i = 0; i < 40; i++) {
+    const piece  = document.createElement('div');
     piece.className = 'confetti-piece';
-    const angle = (i / 28) * 360;
-    const dist  = 60 + Math.random() * 80;
-    const tx = Math.cos((angle * Math.PI) / 180) * dist;
-    const ty = Math.sin((angle * Math.PI) / 180) * dist - 30;
+
+    const angle = (i / 40) * 360;
+    const dist  = 90 + Math.random() * 130;
+    const tx    = Math.cos((angle * Math.PI) / 180) * dist;
+    const ty    = Math.sin((angle * Math.PI) / 180) * dist - 50;
+    const rot   = (Math.random() * 720 - 360) + 'deg';
+    const size  = (6 + Math.random() * 6) + 'px';
+
     piece.style.setProperty('--tx', tx + 'px');
     piece.style.setProperty('--ty', ty + 'px');
-    piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-    piece.style.background = colors[i % colors.length];
-    piece.style.animationDelay = (Math.random() * 0.3) + 's';
-    piece.style.animationDuration = (0.7 + Math.random() * 0.5) + 's';
+    piece.style.setProperty('--rot', rot);
+    piece.style.width            = size;
+    piece.style.height           = size;
+    piece.style.background       = colors[i % colors.length];
+    piece.style.animationDelay   = (Math.random() * 0.4) + 's';
+    piece.style.animationDuration = (0.9 + Math.random() * 0.6) + 's';
+
     burst.appendChild(piece);
   }
 }
 
-// ---- Restart ----
+// ── Restart ───────────────────────────────────
 
 function restart() {
   state.base   = null;
@@ -184,16 +217,22 @@ function restart() {
   state.height = null;
   state.step   = 1;
 
-  // Clear selections
-  document.querySelectorAll('.card, .color-card, .height-card').forEach(el => el.classList.remove('selected'));
+  // Clear all selections
+  document.querySelectorAll('.img-card, .fill-card, .height-opt')
+    .forEach(el => el.classList.remove('selected'));
 
-  // Disable next buttons
-  document.getElementById('next1').disabled = true;
-  document.getElementById('next2').disabled = true;
-  document.getElementById('next3').disabled = true;
+  // Disable continue buttons
+  ['next1', 'next2', 'next3'].forEach(id => {
+    document.getElementById(id).disabled = true;
+  });
 
-  // Show progress again
-  document.getElementById('progressWrap').style.opacity = '1';
+  // Restore progress bar
+  const nav = document.getElementById('progressNav');
+  nav.style.opacity       = '1';
+  nav.style.pointerEvents = '';
+
+  // Reset summary image
+  document.getElementById('summaryImg').src = '';
 
   goStep(1);
 }

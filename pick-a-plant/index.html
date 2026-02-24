@@ -3,267 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pick a Plant 🌿</title>
+  <title>Pick a Plant — Curated Faux Botanicals</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
 
-  <div class="app">
-    <!-- Header -->
-    <header class="header">
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
       <div class="logo">
-        <span class="logo-icon">🌿</span>
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 3C12 3 5.5 9 5.5 14.5a6.5 6.5 0 0013 0C18.5 9 12 3 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 14.5V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M9 11C9 11 7 12.5 7 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M15 11.5C15 11.5 17 13 17 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
         <span class="logo-text">Pick a Plant</span>
       </div>
-      <p class="tagline">fake it till you make it, babe</p>
-    </header>
+      <p class="logo-tagline">curated faux botanicals</p>
+    </div>
+  </header>
 
-    <!-- Progress Bar -->
-    <div class="progress-wrap" id="progressWrap">
-      <div class="progress-steps">
-        <div class="step-dot active" data-step="1">
-          <span class="dot-num">1</span>
-          <span class="dot-label">Base</span>
+  <!-- Progress Indicator -->
+  <nav class="progress-nav" id="progressNav" aria-label="Steps">
+    <div class="progress-inner">
+      <div class="prog-step prog-active" data-step="1">
+        <div class="prog-dot">
+          <span class="prog-num">1</span>
+          <span class="prog-check" aria-hidden="true">✓</span>
         </div>
-        <div class="step-line"></div>
-        <div class="step-dot" data-step="2">
-          <span class="dot-num">2</span>
-          <span class="dot-label">Color</span>
+        <span class="prog-label">Vessel</span>
+      </div>
+      <div class="prog-line" id="line12"></div>
+      <div class="prog-step" data-step="2">
+        <div class="prog-dot">
+          <span class="prog-num">2</span>
+          <span class="prog-check" aria-hidden="true">✓</span>
         </div>
-        <div class="step-line"></div>
-        <div class="step-dot" data-step="3">
-          <span class="dot-num">3</span>
-          <span class="dot-label">Plant</span>
+        <span class="prog-label">Fill</span>
+      </div>
+      <div class="prog-line" id="line23"></div>
+      <div class="prog-step" data-step="3">
+        <div class="prog-dot">
+          <span class="prog-num">3</span>
+          <span class="prog-check" aria-hidden="true">✓</span>
         </div>
+        <span class="prog-label">Plant</span>
       </div>
     </div>
+  </nav>
 
-    <!-- Step Panels -->
-    <main class="main">
+  <!-- App -->
+  <main class="app-wrap">
+    <div class="steps-container">
 
-      <!-- STEP 1: Choose Your Base -->
+      <!-- ───────────────────────────────────────
+           STEP 1 — Choose Your Vessel
+           ─────────────────────────────────────── -->
       <section class="step-panel active" id="step1">
-        <h2 class="step-title">choose your base</h2>
-        <p class="step-subtitle">where your fake baby lives ✨</p>
-        <div class="cards-grid">
-          <div class="card" data-value="ceramic-round" onclick="selectCard(this, 1)">
-            <div class="card-emoji">🏺</div>
-            <div class="card-name">Ceramic Round</div>
-            <div class="card-desc">smooth & classic</div>
+        <header class="step-head">
+          <h2 class="step-title">Choose Your Vessel</h2>
+          <p class="step-desc">The home for your faux botanical arrangement</p>
+        </header>
+
+        <div class="img-cards-grid">
+
+          <div class="img-card" data-value="ceramic-round" onclick="selectBase(this)">
+            <div class="img-card-photo">
+              <img
+                src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&h=500&fit=crop&auto=format&q=80"
+                alt="White ceramic round planter"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';"
+              />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Ceramic Round</span>
+              <span class="img-card-desc">smooth &amp; classic</span>
+            </div>
           </div>
-          <div class="card" data-value="woven-basket" onclick="selectCard(this, 1)">
-            <div class="card-emoji">🧺</div>
-            <div class="card-name">Woven Basket</div>
-            <div class="card-desc">boho & earthy</div>
+
+          <div class="img-card" data-value="woven-basket" onclick="selectBase(this)">
+            <div class="img-card-photo">
+              <img
+                src="https://images.unsplash.com/photo-1612908437285-6f78d95eab4a?w=400&h=500&fit=crop&auto=format&q=80"
+                alt="Woven rattan basket planter"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';"
+              />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Woven Basket</span>
+              <span class="img-card-desc">boho &amp; earthy</span>
+            </div>
           </div>
-          <div class="card" data-value="terracotta" onclick="selectCard(this, 1)">
-            <div class="card-emoji">🪴</div>
-            <div class="card-name">Terracotta</div>
-            <div class="card-desc">warm & rustic</div>
+
+          <div class="img-card" data-value="terracotta" onclick="selectBase(this)">
+            <div class="img-card-photo">
+              <img
+                src="https://images.unsplash.com/photo-1599598425947-5202edd56fdb?w=400&h=500&fit=crop&auto=format&q=80"
+                alt="Classic terracotta clay pot"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';"
+              />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Terracotta</span>
+              <span class="img-card-desc">warm &amp; rustic</span>
+            </div>
           </div>
-          <div class="card" data-value="geometric-metal" onclick="selectCard(this, 1)">
-            <div class="card-emoji">🔷</div>
-            <div class="card-name">Geometric Metal</div>
-            <div class="card-desc">sleek & modern</div>
+
+          <div class="img-card" data-value="geometric-metal" onclick="selectBase(this)">
+            <div class="img-card-photo">
+              <img
+                src="https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=500&fit=crop&auto=format&q=80"
+                alt="Modern geometric metal planter"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';"
+              />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Geometric Metal</span>
+              <span class="img-card-desc">sleek &amp; modern</span>
+            </div>
           </div>
-          <div class="card" data-value="macrame" onclick="selectCard(this, 1)">
-            <div class="card-emoji">🪢</div>
-            <div class="card-name">Macramé Hanger</div>
-            <div class="card-desc">groovy & free</div>
+
+          <div class="img-card" data-value="macrame" onclick="selectBase(this)">
+            <div class="img-card-photo">
+              <img
+                src="https://images.unsplash.com/photo-1597055158777-3b5c4d3e5f8a?w=400&h=500&fit=crop&auto=format&q=80"
+                alt="Macramé hanging plant hanger"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';"
+              />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Macramé Hanger</span>
+              <span class="img-card-desc">groovy &amp; free</span>
+            </div>
           </div>
-          <div class="card" data-value="glass-vase" onclick="selectCard(this, 1)">
-            <div class="card-emoji">🫙</div>
-            <div class="card-name">Glass Vase</div>
-            <div class="card-desc">clear & chic</div>
+
+          <div class="img-card" data-value="glass-vase" onclick="selectBase(this)">
+            <div class="img-card-photo">
+              <img
+                src="https://images.unsplash.com/photo-1546961342-ea5f60d4f4ae?w=400&h=500&fit=crop&auto=format&q=80"
+                alt="Clear glass vase"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';"
+              />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Glass Vase</span>
+              <span class="img-card-desc">clear &amp; chic</span>
+            </div>
           </div>
+
         </div>
-        <div class="step-nav">
-          <button class="btn-next" id="next1" disabled onclick="goStep(2)">next up →</button>
+
+        <div class="step-footer">
+          <button class="btn btn-cta" id="next1" disabled onclick="goStep(2)">
+            Continue <span class="btn-arrow">→</span>
+          </button>
         </div>
       </section>
 
-      <!-- STEP 2: Choose Insert Color -->
+      <!-- ───────────────────────────────────────
+           STEP 2 — Choose Your Fill
+           ─────────────────────────────────────── -->
       <section class="step-panel" id="step2">
-        <h2 class="step-title">choose your insert color</h2>
-        <p class="step-subtitle">the vibe inside the vibe 🎨</p>
-        <div class="color-grid">
-          <div class="color-card" data-value="white-stones" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #f5f5f5, #e0e0e0);"></div>
-            <span>White Stones</span>
+        <header class="step-head">
+          <h2 class="step-title">Choose Your Fill</h2>
+          <p class="step-desc">The finishing material that tops your arrangement</p>
+        </header>
+
+        <div class="fill-cards-grid">
+
+          <div class="fill-card" data-value="white-stones" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1558618047-3c8c76f84d1c?w=320&h=320&fit=crop&auto=format&q=80" alt="White river stones" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">White Stones</span>
           </div>
-          <div class="color-card" data-value="black-pebbles" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #444, #222);"></div>
-            <span>Black Pebbles</span>
+
+          <div class="fill-card" data-value="black-pebbles" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1590608897129-79da98f5f6d1?w=320&h=320&fit=crop&auto=format&q=80" alt="Black lava pebbles" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">Black Pebbles</span>
           </div>
-          <div class="color-card" data-value="green-moss" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #7bc67e, #4a9e4e);"></div>
-            <span>Green Moss</span>
+
+          <div class="fill-card" data-value="green-moss" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=320&h=320&fit=crop&auto=format&q=80" alt="Green preserved moss" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">Green Moss</span>
           </div>
-          <div class="color-card" data-value="warm-sand" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #f5deb3, #d4a76a);"></div>
-            <span>Warm Sand</span>
+
+          <div class="fill-card" data-value="warm-sand" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=320&h=320&fit=crop&auto=format&q=80" alt="Warm fine sand" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">Warm Sand</span>
           </div>
-          <div class="color-card" data-value="pink-gems" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #f9b8d4, #e07aaa);"></div>
-            <span>Pink Gems</span>
+
+          <div class="fill-card" data-value="pink-gems" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1518365050014-70fe7232897f?w=320&h=320&fit=crop&auto=format&q=80" alt="Pink decorative gemstones" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">Pink Gems</span>
           </div>
-          <div class="color-card" data-value="yellow-pebbles" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #ffe87c, #f4c430);"></div>
-            <span>Sunny Pebbles</span>
+
+          <div class="fill-card" data-value="yellow-pebbles" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1547471080-6cd44f39e8e5?w=320&h=320&fit=crop&auto=format&q=80" alt="Sunny yellow pebbles" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">Sunny Pebbles</span>
           </div>
-          <div class="color-card" data-value="terracotta-chips" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #e07050, #b54a2a);"></div>
-            <span>Terracotta Chips</span>
+
+          <div class="fill-card" data-value="terracotta-chips" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?w=320&h=320&fit=crop&auto=format&q=80" alt="Terracotta mulch chips" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">Terracotta Chips</span>
           </div>
-          <div class="color-card" data-value="rainbow-mix" onclick="selectColor(this, 2)">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #f9b8d4, #ffe87c, #7bc67e, #a8d8f0);"></div>
-            <span>Rainbow Mix ✨</span>
+
+          <div class="fill-card" data-value="rainbow-mix" onclick="selectFill(this)">
+            <div class="fill-photo">
+              <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=320&h=320&fit=crop&auto=format&q=80" alt="Rainbow mixed decorative stones" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+            </div>
+            <span class="fill-name">Rainbow Mix</span>
           </div>
+
         </div>
-        <div class="step-nav">
-          <button class="btn-back" onclick="goStep(1)">← back</button>
-          <button class="btn-next" id="next2" disabled onclick="goStep(3)">next up →</button>
+
+        <div class="step-footer">
+          <button class="btn btn-ghost" onclick="goStep(1, true)">← Back</button>
+          <button class="btn btn-cta" id="next2" disabled onclick="goStep(3)">
+            Continue <span class="btn-arrow">→</span>
+          </button>
         </div>
       </section>
 
-      <!-- STEP 3: Choose Plant Type & Height -->
+      <!-- ───────────────────────────────────────
+           STEP 3 — Choose Your Plant
+           ─────────────────────────────────────── -->
       <section class="step-panel" id="step3">
-        <h2 class="step-title">choose your plant</h2>
-        <p class="step-subtitle">pick your leafy fake friend 🌱</p>
+        <header class="step-head">
+          <h2 class="step-title">Choose Your Plant</h2>
+          <p class="step-desc">Select your perfect faux botanical companion</p>
+        </header>
 
-        <div class="plant-section">
-          <h3 class="section-label">plant type</h3>
-          <div class="cards-grid plant-grid">
-            <div class="card" data-value="monstera" onclick="selectCard(this, 'plant')">
-              <div class="card-emoji">🌿</div>
-              <div class="card-name">Monstera</div>
-              <div class="card-desc">big hole energy</div>
+        <div class="img-cards-grid">
+
+          <div class="img-card" data-value="monstera" onclick="selectPlant(this)">
+            <div class="img-card-photo">
+              <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=400&h=500&fit=crop&auto=format&q=80" alt="Monstera deliciosa" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
             </div>
-            <div class="card" data-value="snake-plant" onclick="selectCard(this, 'plant')">
-              <div class="card-emoji">🌵</div>
-              <div class="card-name">Snake Plant</div>
-              <div class="card-desc">tall & dramatic</div>
+            <div class="img-card-info">
+              <span class="img-card-name">Monstera</span>
+              <span class="img-card-desc">big &amp; bold</span>
             </div>
-            <div class="card" data-value="fiddle-leaf" onclick="selectCard(this, 'plant')">
-              <div class="card-emoji">🍃</div>
-              <div class="card-name">Fiddle Leaf Fig</div>
-              <div class="card-desc">trendy & bougie</div>
+          </div>
+
+          <div class="img-card" data-value="snake-plant" onclick="selectPlant(this)">
+            <div class="img-card-photo">
+              <img src="https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?w=400&h=500&fit=crop&auto=format&q=80" alt="Snake plant / Sansevieria" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
             </div>
-            <div class="card" data-value="succulent" onclick="selectCard(this, 'plant')">
-              <div class="card-emoji">🌸</div>
-              <div class="card-name">Succulent Bunch</div>
-              <div class="card-desc">tiny & precious</div>
+            <div class="img-card-info">
+              <span class="img-card-name">Snake Plant</span>
+              <span class="img-card-desc">tall &amp; dramatic</span>
             </div>
-            <div class="card" data-value="bamboo" onclick="selectCard(this, 'plant')">
-              <div class="card-emoji">🎋</div>
-              <div class="card-name">Lucky Bamboo</div>
-              <div class="card-desc">zen & lucky</div>
+          </div>
+
+          <div class="img-card" data-value="fiddle-leaf" onclick="selectPlant(this)">
+            <div class="img-card-photo">
+              <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=400&h=500&fit=crop&auto=format&q=80" alt="Fiddle leaf fig tree" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
             </div>
-            <div class="card" data-value="pothos" onclick="selectCard(this, 'plant')">
-              <div class="card-emoji">🍀</div>
-              <div class="card-name">Trailing Pothos</div>
-              <div class="card-desc">chill & floppy</div>
+            <div class="img-card-info">
+              <span class="img-card-name">Fiddle Leaf Fig</span>
+              <span class="img-card-desc">trendy &amp; lush</span>
             </div>
+          </div>
+
+          <div class="img-card" data-value="succulent" onclick="selectPlant(this)">
+            <div class="img-card-photo">
+              <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=400&h=500&fit=crop&auto=format&q=80" alt="Succulent arrangement" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Succulent Bunch</span>
+              <span class="img-card-desc">tiny &amp; precious</span>
+            </div>
+          </div>
+
+          <div class="img-card" data-value="bamboo" onclick="selectPlant(this)">
+            <div class="img-card-photo">
+              <img src="https://images.unsplash.com/photo-1567861911437-538298e4232c?w=400&h=500&fit=crop&auto=format&q=80" alt="Lucky bamboo stalks" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Lucky Bamboo</span>
+              <span class="img-card-desc">zen &amp; grounded</span>
+            </div>
+          </div>
+
+          <div class="img-card" data-value="pothos" onclick="selectPlant(this)">
+            <div class="img-card-photo">
+              <img src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=400&h=500&fit=crop&auto=format&q=80" alt="Trailing pothos vine" loading="lazy" onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';" />
+              <div class="img-card-overlay"><span class="select-badge">Selected</span></div>
+            </div>
+            <div class="img-card-info">
+              <span class="img-card-name">Trailing Pothos</span>
+              <span class="img-card-desc">lush &amp; trailing</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Height Selector -->
+        <div class="height-section">
+          <h3 class="height-title">Select Height</h3>
+          <div class="height-row">
+
+            <div class="height-opt" data-value="small" onclick="selectHeight(this)">
+              <div class="height-bar"><div class="height-fill h-small"></div></div>
+              <span class="height-name">Small</span>
+              <span class="height-range">6–12 in</span>
+            </div>
+
+            <div class="height-opt" data-value="medium" onclick="selectHeight(this)">
+              <div class="height-bar"><div class="height-fill h-medium"></div></div>
+              <span class="height-name">Medium</span>
+              <span class="height-range">18–24 in</span>
+            </div>
+
+            <div class="height-opt" data-value="large" onclick="selectHeight(this)">
+              <div class="height-bar"><div class="height-fill h-large"></div></div>
+              <span class="height-name">Large</span>
+              <span class="height-range">36–48 in</span>
+            </div>
+
           </div>
         </div>
 
-        <div class="plant-section">
-          <h3 class="section-label">height</h3>
-          <div class="height-grid">
-            <div class="height-card" data-value="small" onclick="selectHeight(this)">
-              <div class="height-visual">
-                <div class="height-plant small-plant">🌱</div>
-              </div>
-              <span class="height-label">Small</span>
-              <span class="height-size">6–12 in</span>
-            </div>
-            <div class="height-card" data-value="medium" onclick="selectHeight(this)">
-              <div class="height-visual">
-                <div class="height-plant medium-plant">🌿</div>
-              </div>
-              <span class="height-label">Medium</span>
-              <span class="height-size">18–24 in</span>
-            </div>
-            <div class="height-card" data-value="large" onclick="selectHeight(this)">
-              <div class="height-visual">
-                <div class="height-plant large-plant">🌳</div>
-              </div>
-              <span class="height-label">Large</span>
-              <span class="height-size">36–48 in</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="step-nav">
-          <button class="btn-back" onclick="goStep(2)">← back</button>
-          <button class="btn-next btn-finish" id="next3" disabled onclick="showSummary()">see my plant 🌿</button>
+        <div class="step-footer">
+          <button class="btn btn-ghost" onclick="goStep(2, true)">← Back</button>
+          <button class="btn btn-cta btn-finish" id="next3" disabled onclick="showSummary()">
+            See My Plant ✦
+          </button>
         </div>
       </section>
 
-      <!-- SUMMARY -->
+      <!-- ───────────────────────────────────────
+           SUMMARY — Your Arrangement
+           ─────────────────────────────────────── -->
       <section class="step-panel" id="stepSummary">
-        <div class="summary-wrap">
-          <div class="summary-hero">
-            <div class="summary-plant-emoji" id="summaryEmoji">🌿</div>
-            <div class="confetti-burst" id="confettiBurst"></div>
-          </div>
-          <h2 class="summary-title">your fake plant is ready!</h2>
-          <p class="summary-sub">zero watering required. ever.</p>
+        <div class="summary-layout">
 
-          <div class="summary-card">
-            <div class="summary-row">
-              <span class="summary-icon">🏺</span>
-              <div>
-                <span class="summary-key">Base</span>
-                <span class="summary-val" id="sumBase">—</span>
+          <!-- Left: Hero plant image -->
+          <div class="summary-visual">
+            <div class="summary-img-wrap">
+              <img id="summaryImg" src="" alt="Your plant arrangement" />
+              <div class="summary-img-badge">
+                <span id="summaryPlantName">Your Plant</span>
               </div>
-            </div>
-            <div class="summary-row">
-              <span class="summary-icon">🎨</span>
-              <div>
-                <span class="summary-key">Insert Color</span>
-                <span class="summary-val" id="sumColor">—</span>
-              </div>
-            </div>
-            <div class="summary-row">
-              <span class="summary-icon">🌱</span>
-              <div>
-                <span class="summary-key">Plant Type</span>
-                <span class="summary-val" id="sumPlant">—</span>
-              </div>
-            </div>
-            <div class="summary-row">
-              <span class="summary-icon">📏</span>
-              <div>
-                <span class="summary-key">Height</span>
-                <span class="summary-val" id="sumHeight">—</span>
-              </div>
+              <div class="summary-img-shine"></div>
             </div>
           </div>
 
-          <div class="price-tag">
-            <span class="price-label">estimated price</span>
-            <span class="price-val" id="summaryPrice">$0.00</span>
-            <span class="price-note">way less than the real thing 🙌</span>
+          <!-- Right: Details -->
+          <div class="summary-details">
+            <div class="summary-header">
+              <p class="summary-overline">Your Arrangement</p>
+              <h2 class="summary-title">Ready to Display</h2>
+              <p class="summary-sub">Zero watering. Maximum beauty. Forever green.</p>
+            </div>
+
+            <div class="summary-specs">
+              <div class="spec-row">
+                <span class="spec-label">Vessel</span>
+                <span class="spec-val" id="sumBase">—</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Fill</span>
+                <span class="spec-val" id="sumColor">—</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Plant</span>
+                <span class="spec-val" id="sumPlant">—</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Height</span>
+                <span class="spec-val" id="sumHeight">—</span>
+              </div>
+            </div>
+
+            <div class="summary-price">
+              <span class="price-label">Estimated Total</span>
+              <span class="price-amount" id="summaryPrice">$0</span>
+            </div>
+
+            <div class="summary-actions">
+              <button class="btn btn-order">Add to Cart</button>
+              <button class="btn btn-ghost" onclick="restart()">Start Over</button>
+            </div>
           </div>
 
-          <div class="summary-actions">
-            <button class="btn-restart" onclick="restart()">start over 🔄</button>
-            <button class="btn-order">add to cart 🛒</button>
-          </div>
         </div>
+
+        <!-- Confetti layer -->
+        <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
       </section>
 
-    </main>
-  </div>
+    </div><!-- /steps-container -->
+  </main>
 
   <script src="app.js"></script>
 </body>
