@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pick a Plant 🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">Pick a Plant</span>
+      </div>
+      <p class="tagline">fake it till you make it, babe</p>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-steps">
+        <div class="step-dot active" data-step="1">
+          <span class="dot-num">1</span>
+          <span class="dot-label">Base</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="2">
+          <span class="dot-num">2</span>
+          <span class="dot-label">Color</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="3">
+          <span class="dot-num">3</span>
+          <span class="dot-label">Plant</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step Panels -->
+    <main class="main">
+
+      <!-- STEP 1: Choose Your Base -->
+      <section class="step-panel active" id="step1">
+        <h2 class="step-title">choose your base</h2>
+        <p class="step-subtitle">where your fake baby lives ✨</p>
+        <div class="cards-grid">
+          <div class="card" data-value="ceramic-round" onclick="selectCard(this, 1)">
+            <div class="card-emoji">🏺</div>
+            <div class="card-name">Ceramic Round</div>
+            <div class="card-desc">smooth & classic</div>
+          </div>
+          <div class="card" data-value="woven-basket" onclick="selectCard(this, 1)">
+            <div class="card-emoji">🧺</div>
+            <div class="card-name">Woven Basket</div>
+            <div class="card-desc">boho & earthy</div>
+          </div>
+          <div class="card" data-value="terracotta" onclick="selectCard(this, 1)">
+            <div class="card-emoji">🪴</div>
+            <div class="card-name">Terracotta</div>
+            <div class="card-desc">warm & rustic</div>
+          </div>
+          <div class="card" data-value="geometric-metal" onclick="selectCard(this, 1)">
+            <div class="card-emoji">🔷</div>
+            <div class="card-name">Geometric Metal</div>
+            <div class="card-desc">sleek & modern</div>
+          </div>
+          <div class="card" data-value="macrame" onclick="selectCard(this, 1)">
+            <div class="card-emoji">🪢</div>
+            <div class="card-name">Macramé Hanger</div>
+            <div class="card-desc">groovy & free</div>
+          </div>
+          <div class="card" data-value="glass-vase" onclick="selectCard(this, 1)">
+            <div class="card-emoji">🫙</div>
+            <div class="card-name">Glass Vase</div>
+            <div class="card-desc">clear & chic</div>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-next" id="next1" disabled onclick="goStep(2)">next up →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Choose Insert Color -->
+      <section class="step-panel" id="step2">
+        <h2 class="step-title">choose your insert color</h2>
+        <p class="step-subtitle">the vibe inside the vibe 🎨</p>
+        <div class="color-grid">
+          <div class="color-card" data-value="white-stones" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #f5f5f5, #e0e0e0);"></div>
+            <span>White Stones</span>
+          </div>
+          <div class="color-card" data-value="black-pebbles" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #444, #222);"></div>
+            <span>Black Pebbles</span>
+          </div>
+          <div class="color-card" data-value="green-moss" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #7bc67e, #4a9e4e);"></div>
+            <span>Green Moss</span>
+          </div>
+          <div class="color-card" data-value="warm-sand" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #f5deb3, #d4a76a);"></div>
+            <span>Warm Sand</span>
+          </div>
+          <div class="color-card" data-value="pink-gems" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #f9b8d4, #e07aaa);"></div>
+            <span>Pink Gems</span>
+          </div>
+          <div class="color-card" data-value="yellow-pebbles" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #ffe87c, #f4c430);"></div>
+            <span>Sunny Pebbles</span>
+          </div>
+          <div class="color-card" data-value="terracotta-chips" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #e07050, #b54a2a);"></div>
+            <span>Terracotta Chips</span>
+          </div>
+          <div class="color-card" data-value="rainbow-mix" onclick="selectColor(this, 2)">
+            <div class="color-swatch" style="background: linear-gradient(135deg, #f9b8d4, #ffe87c, #7bc67e, #a8d8f0);"></div>
+            <span>Rainbow Mix ✨</span>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(1)">← back</button>
+          <button class="btn-next" id="next2" disabled onclick="goStep(3)">next up →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Choose Plant Type & Height -->
+      <section class="step-panel" id="step3">
+        <h2 class="step-title">choose your plant</h2>
+        <p class="step-subtitle">pick your leafy fake friend 🌱</p>
+
+        <div class="plant-section">
+          <h3 class="section-label">plant type</h3>
+          <div class="cards-grid plant-grid">
+            <div class="card" data-value="monstera" onclick="selectCard(this, 'plant')">
+              <div class="card-emoji">🌿</div>
+              <div class="card-name">Monstera</div>
+              <div class="card-desc">big hole energy</div>
+            </div>
+            <div class="card" data-value="snake-plant" onclick="selectCard(this, 'plant')">
+              <div class="card-emoji">🌵</div>
+              <div class="card-name">Snake Plant</div>
+              <div class="card-desc">tall & dramatic</div>
+            </div>
+            <div class="card" data-value="fiddle-leaf" onclick="selectCard(this, 'plant')">
+              <div class="card-emoji">🍃</div>
+              <div class="card-name">Fiddle Leaf Fig</div>
+              <div class="card-desc">trendy & bougie</div>
+            </div>
+            <div class="card" data-value="succulent" onclick="selectCard(this, 'plant')">
+              <div class="card-emoji">🌸</div>
+              <div class="card-name">Succulent Bunch</div>
+              <div class="card-desc">tiny & precious</div>
+            </div>
+            <div class="card" data-value="bamboo" onclick="selectCard(this, 'plant')">
+              <div class="card-emoji">🎋</div>
+              <div class="card-name">Lucky Bamboo</div>
+              <div class="card-desc">zen & lucky</div>
+            </div>
+            <div class="card" data-value="pothos" onclick="selectCard(this, 'plant')">
+              <div class="card-emoji">🍀</div>
+              <div class="card-name">Trailing Pothos</div>
+              <div class="card-desc">chill & floppy</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plant-section">
+          <h3 class="section-label">height</h3>
+          <div class="height-grid">
+            <div class="height-card" data-value="small" onclick="selectHeight(this)">
+              <div class="height-visual">
+                <div class="height-plant small-plant">🌱</div>
+              </div>
+              <span class="height-label">Small</span>
+              <span class="height-size">6–12 in</span>
+            </div>
+            <div class="height-card" data-value="medium" onclick="selectHeight(this)">
+              <div class="height-visual">
+                <div class="height-plant medium-plant">🌿</div>
+              </div>
+              <span class="height-label">Medium</span>
+              <span class="height-size">18–24 in</span>
+            </div>
+            <div class="height-card" data-value="large" onclick="selectHeight(this)">
+              <div class="height-visual">
+                <div class="height-plant large-plant">🌳</div>
+              </div>
+              <span class="height-label">Large</span>
+              <span class="height-size">36–48 in</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(2)">← back</button>
+          <button class="btn-next btn-finish" id="next3" disabled onclick="showSummary()">see my plant 🌿</button>
+        </div>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="step-panel" id="stepSummary">
+        <div class="summary-wrap">
+          <div class="summary-hero">
+            <div class="summary-plant-emoji" id="summaryEmoji">🌿</div>
+            <div class="confetti-burst" id="confettiBurst"></div>
+          </div>
+          <h2 class="summary-title">your fake plant is ready!</h2>
+          <p class="summary-sub">zero watering required. ever.</p>
+
+          <div class="summary-card">
+            <div class="summary-row">
+              <span class="summary-icon">🏺</span>
+              <div>
+                <span class="summary-key">Base</span>
+                <span class="summary-val" id="sumBase">—</span>
+              </div>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon">🎨</span>
+              <div>
+                <span class="summary-key">Insert Color</span>
+                <span class="summary-val" id="sumColor">—</span>
+              </div>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon">🌱</span>
+              <div>
+                <span class="summary-key">Plant Type</span>
+                <span class="summary-val" id="sumPlant">—</span>
+              </div>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon">📏</span>
+              <div>
+                <span class="summary-key">Height</span>
+                <span class="summary-val" id="sumHeight">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="price-tag">
+            <span class="price-label">estimated price</span>
+            <span class="price-val" id="summaryPrice">$0.00</span>
+            <span class="price-note">way less than the real thing 🙌</span>
+          </div>
+
+          <div class="summary-actions">
+            <button class="btn-restart" onclick="restart()">start over 🔄</button>
+            <button class="btn-order">add to cart 🛒</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
