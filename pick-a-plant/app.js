@@ -56,12 +56,12 @@ const prices = {
 // ── Final Assembly Images ────────────────────
 // Curated real-life plant-in-pot arrangement photos
 const assembledImages = {
-  'monstera':    'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=800&h=1067&fit=crop&auto=format&q=85',
-  'snake-plant': 'https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?w=800&h=1067&fit=crop&auto=format&q=85',
-  'fiddle-leaf': 'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=800&h=1067&fit=crop&auto=format&q=85',
-  'succulent':   'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=800&h=1067&fit=crop&auto=format&q=85',
-  'bamboo':      'https://images.unsplash.com/photo-1567861911437-538298e4232c?w=800&h=1067&fit=crop&auto=format&q=85',
-  'pothos':      'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&h=1067&fit=crop&auto=format&q=85',
+  'monstera':    'https://images.unsplash.com/photo-bTBuRZgT6UQ?w=800&h=1067&fit=crop&auto=format&q=85',
+  'snake-plant': 'https://images.unsplash.com/photo-0pJCjF_fpbM?w=800&h=1067&fit=crop&auto=format&q=85',
+  'fiddle-leaf': 'https://images.unsplash.com/photo-10XxT2inn90?w=800&h=1067&fit=crop&auto=format&q=85',
+  'succulent':   'https://images.unsplash.com/photo-46xWt_kBFDw?w=800&h=1067&fit=crop&auto=format&q=85',
+  'bamboo':      'https://images.unsplash.com/photo-0OsK4uJNWvA?w=800&h=1067&fit=crop&auto=format&q=85',
+  'pothos':      'https://images.unsplash.com/photo-Q0geXolSohI?w=800&h=1067&fit=crop&auto=format&q=85',
 };
 
 // ── Selection Handlers ───────────────────────
